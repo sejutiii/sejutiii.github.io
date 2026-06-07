@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sejuti Sharmin Siddiqui</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:wght@300;400;500&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #faf9f7;
+      --surface:  #f3f1ee;
+      --border:   #dedad4;
+      --text:     #1a1816;
+      --muted:    #7a746d;
+      --accent:   #2c5f8a;       /* academic navy-blue */
+      --serif:    'Lora', Georgia, serif;
+      --sans:     'Source Sans 3', sans-serif;
+      --mono:     'Source Code Pro', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,249,247,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      max-width: 860px; margin: 0 auto; padding: 0 32px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      display: block;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .hero-tagline {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .hero-bio {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .bio-photo-row {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+    .bio-photo-row .hero-bio {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      margin-bottom: 0;
+    }
+    .hero-links {
+      display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+    }
+    .hero-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .hero-links a:hover { opacity: 0.7; }
+    .hero-links a svg { flex-shrink: 0; }
+
+    /* Photo */
+    .hero-photo-col {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding-top: 6px;
+    }
+    .photo-wrap {
+      width: 160px; height: 160px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface);
+      position: relative;
+    }
+    .photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      color: var(--border);
+    }
+    .photo-placeholder span {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    /* CV download button */
+    .cv-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--bg);
+      background: var(--accent);
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+    .cv-btn:hover { opacity: 0.85; }
+    .cv-btn svg { flex-shrink: 0; }
+    a.cv-btn { color: var(--bg); }
+
+    /* Highlights bar */
+    .highlights {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border: 1px solid var(--border);
+      margin-top: 28px;
+    }
+    .highlight-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 20px;
+      border-right: 1px solid var(--border);
+      flex: 1; min-width: 0;
+    }
+    .highlight-item:last-child { border-right: none; }
+    .highlight-icon { color: var(--accent); flex-shrink: 0; }
+    .highlight-text {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+      
+    }
+    .highlight-text strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Research interests chip row */
+    .interests {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-top: 24px;
+    }
+    .interest-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(44,95,138,0.07);
+      border: 1px solid rgba(44,95,138,0.2);
+      padding: 4px 12px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 32px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+
+    /* ── AWARDS (first content section) ── */
+    .awards-list { display: flex; flex-direction: column; gap: 0; }
+    .award-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+    .award-row:last-child { border-bottom: none; }
+    .award-year {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+    .award-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .award-text strong {
+      font-weight: 500;
+    }
+
+    /* ── RESEARCH ── */
+    .research-entries { display: flex; flex-direction: column; gap: 36px; }
+    .re-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .re-role {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+    }
+    .re-period {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+    .re-org {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .re-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .re-desc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .re-desc a:hover { text-decoration: underline; }
+
+    /* ── EXPERIENCE ── */
+    .exp-entries { display: flex; flex-direction: column; gap: 36px; }
+    /* entry wrapper for individual experience items */
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .exp-role {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text);
+    }
+    .exp-period {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+    .exp-org {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .exp-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── SELECTED PROJECTS ── */
+    .projects-list { display: flex; flex-direction: column; gap: 28px; }
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .proj-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .proj-stack {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .proj-desc {
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .proj-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      padding-top: 3px;
+    }
+    .proj-link:hover { opacity: 0.7; }
+    .proj-year {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .proj-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+    /* ── SKILLS ── */
+    .skills-table { display: flex; flex-direction: column; gap: 0; }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+    .skill-row:last-child { border-bottom: none; }
+    .skill-category {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .skill-items {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      letter-spacing: 0.03em;
+      line-height: 1.6;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-entries { display: flex; flex-direction: column; gap: 24px; }
+    .edu-entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .edu-inst {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .edu-degree {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .edu-right { text-align: right; }
+    .edu-gpa {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .edu-year {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact { padding: 60px 0 80px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+    .contact-item {
+      padding: 14px 20px 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:nth-child(even) { padding: 14px 0 14px 20px; }
+    .contact-item:nth-last-child(-n+2) { border-bottom: none; }
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+    .contact-value {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .contact-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 860px; margin: 0 auto; padding: 0 32px;
+    }
+    .footer-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── FADE IN ── */
+    .fi {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fi.in { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .bio-photo-row { flex-direction: column; align-items: center; text-align: center; }
+      .photo-wrap { width: 110px; height: 110px; }
+      .nav-inner { gap: 10px; flex-wrap: wrap; }
+      .nav-links { gap: 10px 16px; flex-wrap: wrap; }
+      .nav-links a { font-size: 12px; }
+      .highlights { flex-direction: column; }
+      .highlight-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .highlight-item:last-child { border-bottom: none; }
+      .skill-row { grid-template-columns: 1fr; gap: 4px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-item:nth-child(odd),
+      .contact-item:nth-child(even) { padding: 14px 0; }
+      .contact-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .contact-item:last-child { border-bottom: none; }
+      .edu-entry { grid-template-columns: 1fr; gap: 2px; }
+      .edu-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="#hero">Sejuti Sharmin Siddiqui</a>
+    <ul class="nav-links">
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page">
+  <section id="hero">
+    <div class="hero-inner fi">
+
+      <div class="hero-text">
+        <div class="bio-photo-row">
+          <div>
+            <h1 class="hero-name">Sejuti Sharmin Siddiqui</h1>
+            <!-- <p class="hero-tagline">BSc Software Engineering · University of Dhaka — IIT</p> -->
+            <p class="hero-bio">
+              Final-year Software Engineering student at IIT, University of Dhaka. Former AI intern at Samsung R&amp;D Institute Bangladesh. Undergraduate researcher at UIUC+ and DSSE Lab, University of Dhaka.
+            </p>
+          </div>
+          <div class="hero-photo-col">
+          <div class="photo-wrap">
+            <img src="image.png" alt="Sejuti Sharmin Siddiqui" />
+          </div>
+          </div>
+      </div>
+
+        <div class="hero-links">
+          <a href="mailto:bsse1420@iit.du.ac.bd">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            bsse1420@iit.du.ac.bd
+          </a>
+          <a href="https://github.com/sejutiii" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            sejutiii
+          </a>
+          <a href="https://www.linkedin.com/in/sejuti-sharmin-siddiqui-242305328" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="cv.pdf" download="Sejuti_Sharmin_Siddiqui_CV.pdf" class="cv-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CV
+          </a>
+        </div>
+
+        <!-- Highlights bar -->
+        <div class="highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <span class="highlight-text">
+              <strong>GPA 3.99 / 4.00</strong>
+              IIT, University of Dhaka
+            </span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <span class="highlight-text">
+              <strong>Former AI Intern</strong>
+              Samsung R&amp;D Institute Bangladesh
+            </span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </span>
+            <span class="highlight-text">
+              <strong>UIUC+ Research</strong>
+              Top 15 of 1,300+ applicants
+            </span>
+          </div>
+        </div>
+
+        <div class="interests">
+          <span class="interest-chip">Human-Computer Interaction</span>
+          <span class="interest-chip">Human-AI Interaction</span>
+          <span class="interest-chip">Software Engineering</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <p class="sec-label fi">Awards &amp; Honors</p>
+    <div class="awards-list fi" style="transition-delay:0.08s">
+
+      <div class="award-row">
+        <span class="award-year">2026</span>
+        <span class="award-text"><strong>Problem Setter</strong>, Bangladesh Artificial Intelligence Olympiad</span>
+      </div>
+      <div class="award-row">
+        <span class="award-year">2026</span>
+        <span class="award-text"><strong>Finalist</strong>, The Infinity AI BuildFest — Cloudcamp Bangladesh</span>
+      </div>
+      <div class="award-row">
+        <span class="award-year">2025</span>
+        <span class="award-text"><strong>Finalist</strong>, International Blockchain Olympiad Bangladesh</span>
+      </div>
+      <div class="award-row">
+        <span class="award-year">2025</span>
+        <span class="award-text"><strong>UIUC+ Research Program</strong> — Selected among the Final 15 out of 1,300+ applicants</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <p class="sec-label fi">Research Experience</p>
+    <div class="research-entries">
+
+      <div class="research-entry fi" style="transition-delay:0.06s">
+        <div class="re-header">
+          <span class="re-role">Undergraduate Researcher</span>
+          <span class="re-period">Mar 2026 — Present</span>
+        </div>
+        <p class="re-org">DSSE Lab, Institute of Information Technology, University of Dhaka</p>
+        <p class="re-desc">
+          Working under Dr. Kazi Muheymin-Us-Sakib on a tool that maintains human-in-the-loop persistent architectural knowledge in AI-assisted development. The system detects violations in AI-generated code and records design decisions as a searchable, context-aware knowledge base.
+        </p>
+      </div>
+
+      <div class="research-entry fi" style="transition-delay:0.12s">
+        <div class="re-header">
+          <span class="re-role">Undergraduate Researcher</span>
+          <span class="re-period">May 2025 — Present</span>
+        </div>
+        <p class="re-org">UIUC+ Summer Research Internship Program — University of Illinois Urbana-Champaign</p>
+        <p class="re-desc">
+          Collaborated with Prof. Darko Marinov to construct a benchmark dataset of bug reports from ISSTA 2025. The work has been submitted to <em>ISSTA 2026</em>, pending review.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="sec-label fi">Industry Experience</p>
+    <div class="exp-entries">
+
+      <div class="exp-entry fi" style="transition-delay:0.06s">
+        <div class="exp-header">
+          <span class="exp-role">AI Intern — Samsung Medison</span>
+          <span class="exp-period">Oct 2025 — Apr 2026</span>
+        </div>
+        <p class="exp-org">Samsung R&amp;D Institute Bangladesh</p>
+        <p class="exp-desc">
+          Developed, trained, and optimized in-house models for biomedical AI research. Worked with real-time inference pipelines targeting both high accuracy and high frame rates — critical requirements for medical imaging and diagnosis.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SELECTED PROJECTS -->
+  <section id="projects">
+    <p class="sec-label fi">Selected Projects</p>
+    <div class="projects-list fi" style="transition-delay:0.08s">
+
+      <div class="project-item">
+        <div>
+          <p class="proj-name">MedhaBee</p>
+          <p class="proj-stack">Next.js · FastAPI · MongoDB Atlas</p>
+          <p class="proj-desc">An accessible science education platform for Bangla learners featuring an AI chatbot, voice command interaction, categorized YouTube videos, daily facts, and quizzes — built with full WCAG compliance.</p>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-year">2025</span>
+          <a class="proj-link" href="https://github.com/sejutiii/MedhaBee" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div>
+          <p class="proj-name">Gomoku AI</p>
+          <p class="proj-stack">Python · Pygame · Minimax / Alpha-Beta Pruning</p>
+          <p class="proj-desc">A 10×10 Gomoku game with PvP and Player vs. AI modes. The AI agent uses minimax search with alpha-beta pruning for competitive, intelligent gameplay.</p>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-year">2025</span>
+          <a class="proj-link" href="https://github.com/sejutiii/Gomoku" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div>
+          <p class="proj-name">ASTRA</p>
+          <p class="proj-stack">React · FastAPI · Gemini API · OCR</p>
+          <p class="proj-desc">A Text-to-Speech document reader web app with OCR-powered text extraction and Gemini-powered summarization and keyword extraction.</p>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-year">2024</span>
+          <a class="proj-link" href="https://github.com/nazeeb1432/SPL2_ASTRA" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div>
+          <p class="proj-name">DataSift</p>
+          <p class="proj-stack">C · C++</p>
+          <p class="proj-desc">Core ML algorithms — linear, polynomial, and logistic regression, Naive Bayes, KNN, and K-means — implemented entirely from scratch without external libraries.</p>
+        </div>
+        <div class="proj-meta">
+          <span class="proj-year">2023</span>
+          <a class="proj-link" href="https://github.com/sejutiii/SPL-1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="sec-label fi">Technical Skills</p>
+    <div class="skills-table fi" style="transition-delay:0.08s">
+      <div class="skill-row">
+        <span class="skill-category">Languages</span>
+        <span class="skill-items">Python, C++, Java, JavaScript, SQL, PHP</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-category">Web</span>
+        <span class="skill-items">React, Next.js, Node.js, FastAPI, Tailwind CSS, HTML, CSS</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-category">AI / ML</span>
+        <span class="skill-items">PyTorch, Scikit-learn, Pandas, NumPy, Lightning AI, OpenCV</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-category">Tools</span>
+        <span class="skill-items">Git, Docker, Linux, Postman</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="sec-label fi">Education</p>
+    <div class="edu-entries">
+
+      <div class="edu-entry fi" style="transition-delay:0.06s">
+        <div>
+          <p class="edu-inst">University of Dhaka — Institute of Information Technology</p>
+          <p class="edu-degree">BSc in Software Engineering &nbsp;·&nbsp; Expected Oct 2026</p>
+        </div>
+        <div class="edu-right">
+          <p class="edu-gpa">GPA 3.99 / 4.00</p>
+        </div>
+      </div>
+
+      <div class="edu-entry fi" style="transition-delay:0.10s">
+        <div>
+          <p class="edu-inst">Birshreshtha Noor Mohammad Public College</p>
+          <p class="edu-degree">Higher Secondary Certificate &nbsp;·&nbsp; 2021</p>
+        </div>
+        <div class="edu-right">
+          <p class="edu-gpa">GPA 5.00 / 5.00</p>
+        </div>
+      </div>
+
+      <div class="edu-entry fi" style="transition-delay:0.14s">
+        <div>
+          <p class="edu-inst">Scholars' School &amp; College</p>
+          <p class="edu-degree">Secondary School Certificate &nbsp;·&nbsp; 2019</p>
+        </div>
+        <div class="edu-right">
+          <p class="edu-gpa">GPA 5.00 / 5.00</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="sec-label fi">Contact</p>
+    <div class="contact-grid fi" style="transition-delay:0.08s">
+      <div class="contact-item">
+        <p class="contact-label">Email</p>
+        <p class="contact-value"><a href="mailto:bsse1420@iit.du.ac.bd">bsse1420@iit.du.ac.bd</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">Phone</p>
+        <p class="contact-value">+880 1795 341520</p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">GitHub</p>
+        <p class="contact-value"><a href="https://github.com/sejutiii" target="_blank" rel="noopener noreferrer">github.com/sejutiii</a></p>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">LinkedIn</p>
+        <p class="contact-value"><a href="https://www.linkedin.com/in/sejuti-sharmin-siddiqui-242305328" target="_blank" rel="noopener noreferrer">Sejuti Sharmin Siddiqui</a></p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end .page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-text">Sejuti Sharmin Siddiqui &nbsp;·&nbsp; Dhaka, Bangladesh &nbsp;·&nbsp; Last updated June 2026</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.fi').forEach(el => observer.observe(el));
+  // Trigger hero immediately
+  setTimeout(() => document.querySelectorAll('#hero .fi').forEach(el => el.classList.add('in')), 80);
+</script>
+</body>
+</html>
